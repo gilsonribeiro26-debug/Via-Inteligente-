@@ -1,0 +1,9 @@
+plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
+android {
+    namespace 'br.com.viainteligente'
+    compileSdk 35
+    defaultConfig { applicationId 'br.com.viainteligente.app'; minSdk 26; targetSdk 35; versionCode 6; versionName '1.0-alpha' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+}
+dependencies { implementation 'org.osmdroid:osmdroid-android:6.1.20' }
