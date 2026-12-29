@@ -1,6 +1,9 @@
 name: Gerar APK Android
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/interface-moderna
 jobs:
   build:
     runs-on: ubuntu-latest
