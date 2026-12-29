@@ -207,7 +207,7 @@ class MainActivity : Activity(), LocationListener {
             isAllCaps = false
             setTextColor(Color.WHITE)
             backgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(0, 132, 210))
-            setOnClickListener { startActivity(Intent(this, NavigationActivity::class.java)) }
+            setOnClickListener { startActivity(Intent(this@MainActivity, NavigationActivity::class.java)) }
         }
         root.addView(routeButton, LinearLayout.LayoutParams(-1, -2).apply { setMargins(12, 6, 12, 4) })
         val community = Button(this).apply {
