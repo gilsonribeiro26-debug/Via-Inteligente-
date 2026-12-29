@@ -48,3 +48,7 @@ Configure destinos e envie relatos somente com o veículo parado. Obedeça às l
 5. Extraia o ZIP do artefato e instale `app-debug.apk`. O Android poderá pedir autorização para instalar apps dessa origem.
 
 Este fluxo gera um APK de depuração para testes, não um APK de publicação na Play Store. A compilação ainda pode revelar erros que precisarão ser corrigidos. Não compartilhe senhas, tokens ou chaves privadas no repositório.
+
+
+## Navegação aprimorada em desenvolvimento
+A branch `feature/interface-moderna` inclui uma tela experimental de navegação com instruções de manobra fornecidas pelo OSRM, síntese de voz do Android, posição/velocidade GPS e tentativa de recálculo ao sair da rota. Depende de internet e de serviços públicos de demonstração. Não oferece trânsito em tempo real, alertas oficiais de radar, limite de velocidade confiável ou navegação offline. Teste somente com o veículo parado antes de qualquer uso em deslocamento.
