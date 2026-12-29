@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.pm.PackageManager
+import android.content.Intent
 import android.graphics.Color
 import android.location.Location
 import android.location.LocationListener
@@ -206,7 +207,7 @@ class MainActivity : Activity(), LocationListener {
             isAllCaps = false
             setTextColor(Color.WHITE)
             backgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(0, 132, 210))
-            setOnClickListener { planRoute() }
+            setOnClickListener { startActivity(Intent(this, NavigationActivity::class.java)) }
         }
         root.addView(routeButton, LinearLayout.LayoutParams(-1, -2).apply { setMargins(12, 6, 12, 4) })
         val community = Button(this).apply {
