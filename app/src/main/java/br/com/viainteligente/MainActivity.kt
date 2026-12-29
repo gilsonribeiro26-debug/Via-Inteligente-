@@ -140,15 +140,57 @@ class MainActivity : Activity(), LocationListener {
                 speechReady = lang != null && lang >= TextToSpeech.LANG_AVAILABLE
             }
         }
-        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.WHITE) }
-        val header = TextView(this).apply { text = "  Via Inteligente  •  1.0-alpha"; textSize = 22f; setTextColor(Color.WHITE); setBackgroundColor(Color.rgb(20,111,165)); gravity = Gravity.CENTER_VERTICAL; setPadding(16,12,8,12) }
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.rgb(245,247,250)) }
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(20, 14, 16, 14)
+            setBackgroundColor(Color.rgb(13, 32, 55))
+        }
+        val brand = TextView(this).apply {
+            text = "VIA INTELIGENTE"
+            textSize = 19f
+            setTextColor(Color.WHITE)
+            setTypeface(null, android.graphics.Typeface.BOLD)
+        }
+        val tagline = TextView(this).apply {
+            text = "Sua rota. Sua comunidade. Mais segurança."
+            textSize = 12f
+            setTextColor(Color.rgb(185, 205, 224))
+        }
+        header.addView(brand)
+        header.addView(tagline)
         root.addView(header)
-        map = MapView(this).apply { setTileSource(TileSourceFactory.MAPNIK); setMultiTouchControls(true) }
+        map = MapView(this).apply {
+            setTileSource(TileSourceFactory.MAPNIK)
+            setMultiTouchControls(true)
+            setBuiltInZoomControls(true)
+        }
         root.addView(map, LinearLayout.LayoutParams(-1,0,1f))
         map.controller.setZoom(12.0); map.controller.setCenter(GeoPoint(-23.55,-46.63))
-        status = TextView(this).apply { text = "Aguardando localização GPS"; setPadding(16,8,16,8) }; root.addView(status)
-        val buttons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        fun add(label: String, action: () -> Unit) { val b = Button(this); b.text = label; b.setOnClickListener { action() }; buttons.addView(b, LinearLayout.LayoutParams(0,-2,1f)) }
+        status = TextView(this).apply {
+            text = "●  Aguardando localização GPS"
+            textSize = 13f
+            setTextColor(Color.rgb(31, 54, 77))
+            setBackgroundColor(Color.WHITE)
+            setPadding(18,12,18,12)
+        }
+        root.addView(status)
+        val buttons = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(8, 4, 8, 4)
+            setBackgroundColor(Color.WHITE)
+        }
+        fun add(label: String, action: () -> Unit) {
+            val b = Button(this).apply {
+                text = label
+                textSize = 11f
+                isAllCaps = false
+                setTextColor(Color.rgb(13, 54, 85))
+                backgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(225, 237, 247))
+                setOnClickListener { action() }
+            }
+            buttons.addView(b, LinearLayout.LayoutParams(0,-2,1f).apply { setMargins(3,2,3,2) })
+        }
         add("Minha posição") { if (current != null) map.controller.animateTo(GeoPoint(current!!.latitude,current!!.longitude)) else requestGps() }
         add("Reportar") { report() }
         add("Voz") {
@@ -158,10 +200,25 @@ class MainActivity : Activity(), LocationListener {
             Toast.makeText(this, if (enabled) "Avisos por voz ligados" else "Avisos por voz desligados", Toast.LENGTH_SHORT).show()
         }
         root.addView(buttons)
-        val routeButton = Button(this).apply { text = "Buscar destino / Traçar rota"; setOnClickListener { planRoute() } }
-        root.addView(routeButton)
-        val community = Button(this).apply { text = "Comunidade / servidor"; setOnClickListener { communitySettings() } }
-        root.addView(community); setContentView(root)
+        val routeButton = Button(this).apply {
+            text = "⌖  Para onde vamos?"
+            textSize = 16f
+            isAllCaps = false
+            setTextColor(Color.WHITE)
+            backgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(0, 132, 210))
+            setOnClickListener { planRoute() }
+        }
+        root.addView(routeButton, LinearLayout.LayoutParams(-1, -2).apply { setMargins(12, 6, 12, 4) })
+        val community = Button(this).apply {
+            text = "Comunidade e configurações"
+            textSize = 13f
+            isAllCaps = false
+            setTextColor(Color.rgb(35, 62, 86))
+            backgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(235, 240, 245))
+            setOnClickListener { communitySettings() }
+        }
+        root.addView(community, LinearLayout.LayoutParams(-1, -2).apply { setMargins(12, 0, 12, 10) })
+        setContentView(root)
         loadReports()
         requestGps()
     }
